@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paws & Whiskers Pet Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+    }
+
+    header {
+      background-color: #ff8c00;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: url('[images.unsplash.com](https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1050&q=80)') no-repeat center center/cover;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 1px 1px 3px #000;
+      font-size: 2em;
+    }
+
+    main {
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .pet-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .pet-card:hover {
+      transform: scale(1.03);
+    }
+
+    .pet-card img {
+      width: 100%;
+      height: 180px;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      object-fit: cover;
+    }
+
+    .pet-card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .pet-card button {
+      background-color: #ff8c00;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      color: white;
+      font-weight: bold;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      cursor: pointer;
+    }
+
+    .pet-card button:hover {
+      background-color: #e67600;
+    }
+
+    #cart {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      background: white;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Paws & Whiskers</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Pets</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    Find Your Perfect Pet Today!
+  </div>
+
+  <div id="cart">🛒 Cart: <span id="cart-count">0</span> items</div>
+
+  <main>
+    <div class="pet-card">
+      <img src="[images.unsplash.com](https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=400&q=60)" alt="Golden Retriever">
+      <h3>Golden Retriever</h3>
+      <p>Friendly and intelligent dog breed.</p>
+      <button onclick="addToCart()">Adopt</button>
+    </div>
+
+    <div class="pet-card">
+      <img src="[images.unsplash.com](https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=400&q=60)" alt="Persian Cat">
+      <h3>Persian Cat</h3>
+      <p>Graceful and affectionate companion.</p>
+      <button onclick="addToCart()">Adopt</button>
+    </div>
+
+    <div class="pet-card">
+      <img src="[images.unsplash.com](https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=400&q=60)" alt="Parrot">
+      <h3>Parrot</h3>
+      <p>Colorful, social, and talkative bird.</p>
+      <button onclick="addToCart()">Adopt</button>
+    </div>
+
+    <div class="pet-card">
+      <img src="[images.unsplash.com](https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?auto=format&fit=crop&w=400&q=60)" alt="Rabbit">
+      <h3>Rabbit</h3>
+      <p>Cute and cuddly friend for your home.</p>
+      <button onclick="addToCart()">Adopt</button>
+    </div>
+  </main>
+
+  <footer>
+    © 2024 Paws & Whiskers Pet Store. All rights reserved.
+  </footer>
+
+  <script>
+    let cartCount = 0;
+
+    function addToCart() {
+      cartCount++;
+      document.getElementById('cart-count').textContent = cartCount;
+      alert('Pet added to your adoption cart!');
+    }
+  </script>
+</body>
+</html>
